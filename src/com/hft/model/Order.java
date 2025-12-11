@@ -2,7 +2,11 @@ package com.hft.model;
 
 import java.time.LocalDateTime;
 
-public class Order {
+interface Validatable {
+  boolean validate();
+}
+
+public class Order implements Validatable{
   // private fields, encapsulation basically
   private String symbol;
   private int quantity;
@@ -32,6 +36,10 @@ public class Order {
   // parameterized constructor with dollars input
   public Order(String symbol, int quantity, double priceInDollars, OrderSide side) {
     this(symbol, quantity, (long) (priceInDollars * 100), side);
+  }
+
+  public boolean validate() {
+    return quantity >= 0;
   }
 
   // Methods

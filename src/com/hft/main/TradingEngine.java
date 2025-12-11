@@ -1,29 +1,35 @@
 package com.hft.main;
 
 import com.hft.model.Order;
+import com.hft.model.OrderBook;
 import com.hft.model.OrderSide;
+import com.hft.strategies.TradingStrategy;
+import com.hft.strategies.AggressiveBot;
+import com.hft.strategies.MarketMaker;
 
 public class TradingEngine {
   public static void main(String[] args) {
-    System.out.println("--- Im startin ts bro ---");
+    OrderBook appleBook = new OrderBook("AAPL");
 
-    // instantiating the objects
-    Order order1 = new Order("AAPL", 100, 15050, OrderSide.BUY);
-    Order order2 = new Order("TSLA", 50, 20050, OrderSide.SELL);
-    Order order3 = new Order("ALPHABET", 10, 200.50, OrderSide.BUY);
+    TradingStrategy bot1 = new MarketMaker("Suka", appleBook);
+    TradingStrategy bot2 = new AggressiveBot("SukaBot", appleBook);
 
-    Order[] register = {order1, order2, order3};
+    Thread t1 = new Thread(bot1);
+    Thread t2 = new Thread(bot2);
 
-    System.out.println(register[2]);
+    System.out.println("--- Starting Sessions ---");
 
-    // order1.priceInCents = 0;
+    t1.start();
+    t2.start();
 
-    System.out.println("Placed " + order1);
-    System.out.println("Total Value: $" + order1.calculateTotalValue());
+    try {
+      t1.join();
+      t2.join();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
 
-    System.out.println("Placed " + order2);
-    System.out.println("Total Value: $" + order2.calculateTotalValue());
-
-    order1.setQuantity(-50);
+    System.out.println("--- Session Ended ---");
+    appleBook.display();
   }
 }
