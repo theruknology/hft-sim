@@ -11,11 +11,13 @@ public class MarketMaker extends TradingStrategy{
 
   @Override
   public Order createOrder(String symbol, double currentPrice) {
-    // buying at 1% discount
-    double buyPrice = currentPrice*0.99;
 
-    log("Analyzing " + symbol + " at $" + currentPrice + ". Placing Order at $" + buyPrice);
-
-    return new Order(symbol, 10, buyPrice, OrderSide.BUY);
+    if (Math.random() > 0.5) {
+      double buyPrice = currentPrice*0.99;
+      return new Order(symbol, 10, buyPrice, OrderSide.BUY);
+    } else {
+      double sellPrice = currentPrice*1.01;
+      return new Order(symbol, 10, sellPrice, OrderSide.SELL);
+    }
   }
 }

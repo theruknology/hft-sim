@@ -48,6 +48,7 @@ public class Order implements Validatable{
   public String getSymbol() {return symbol;}
   public double getPrice() {return priceInCents / 100.0;}
   public OrderSide getSide() {return side;}
+  public int getQuantity() {return quantity;}
 
   //  Setters
   public void setQuantity (int quantity) {
@@ -73,6 +74,10 @@ public class Order implements Validatable{
   @Override
   public String toString() {
     return "Order[" + orderId + "] " + side + " " + quantity + " " + symbol + " @ $" + getPrice();
+  }
+
+  public Order copy() {
+    return new Order(this.symbol, this.quantity, this.priceInCents, this.side);
   }
 
 }
