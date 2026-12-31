@@ -16,8 +16,8 @@ public class TradingEngine {
     TradeLogger logger = new TradeLogger("trades.csv");
     MatchingEngine.addObserver(logger);
 
-    TradingStrategy bot1 = new MarketMaker("Suka", appleBook);
-    TradingStrategy bot2 = new AggressiveBot("SukaBot", appleBook);
+    TradingStrategy bot1 = new MarketMaker("MarketMakerBot", appleBook);
+    TradingStrategy bot2 = new AggressiveBot("AggressiveBot", appleBook);
 
     Thread t1 = new Thread(bot1);
     Thread t2 = new Thread(bot2);
